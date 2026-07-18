@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>角度の学習アプリ</title>
+    <title>Math App - 算数学習アプリ集</title>
     <style>
         * {
             margin: 0;
@@ -12,500 +12,196 @@
         }
 
         body {
-            font-family: 'Arial', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
         }
 
         .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            padding: 30px;
-            max-width: 600px;
-            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
         }
 
         h1 {
-            text-align: center;
-            color: #333;
+            font-size: 48px;
             margin-bottom: 10px;
-            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 14px;
+            font-size: 18px;
+            opacity: 0.9;
         }
 
-        .canvas-wrapper {
-            background: #f8f9fa;
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .app-card {
+            background: white;
             border-radius: 15px;
-            padding: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
             display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-            touch-action: none;
+            flex-direction: column;
         }
 
-        svg {
-            width: 100%;
-            max-width: 500px;
-            height: auto;
-            cursor: default;
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
         }
 
-        svg:active {
-            cursor: default;
-        }
-
-        #point {
-            cursor: crosshair;
-        }
-
-        #point:active {
-            cursor: grabbing;
-        }
-
-        .info {
-            background: #e8f5e9;
-            border-left: 4px solid #4caf50;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 15px;
-        }
-
-        .angle-display {
+        .app-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
             text-align: center;
+        }
+
+        .app-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .app-title {
             font-size: 24px;
             font-weight: bold;
-            color: #4caf50;
+            margin-bottom: 5px;
         }
 
-        .angle-label {
-            text-align: center;
-            color: #666;
-            font-size: 14px;
-            margin-top: 5px;
+        .app-category {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .instructions {
-            background: #e3f2fd;
-            border-left: 4px solid #2196f3;
-            padding: 15px;
-            border-radius: 5px;
-            font-size: 14px;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        .instructions strong {
-            color: #1976d2;
-        }
-
-        .mode-selector {
+        .app-body {
+            padding: 20px;
+            flex-grow: 1;
             display: flex;
-            gap: 10px;
+            flex-direction: column;
+        }
+
+        .app-description {
             margin-bottom: 20px;
-            justify-content: center;
+            color: #666;
+            line-height: 1.6;
+            flex-grow: 1;
         }
 
-        .mode-btn {
-            padding: 10px 20px;
+        .app-features {
+            margin: 15px 0;
             font-size: 14px;
-            font-weight: bold;
-            border: 2px solid #2196f3;
-            background: white;
-            color: #2196f3;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
+            color: #666;
         }
 
-        .mode-btn.active {
-            background: #2196f3;
+        .app-features li {
+            margin: 5px 0;
+            margin-left: 20px;
+        }
+
+        .app-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            width: 100%;
+            border: none;
+            cursor: pointer;
         }
 
-        .mode-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        .app-link:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            opacity: 0.7;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .info-section h2 {
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .info-section p {
+            line-height: 1.8;
+            opacity: 0.9;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🎓 角度の学習</h1>
-        <p class="subtitle">点を動かして角度を学ぼう！</p>
+        <header>
+            <h1>📚 Math App</h1>
+            <p class="subtitle">実践的な算数学習アプリ集</p>
+        </header>
 
-        <div class="mode-selector">
-            <button class="mode-btn active" id="mode-clock">⏰ 時計モード（0°=上）</button>
-            <button class="mode-btn" id="mode-math">📐 数学モード（0°=右）</button>
+        <div class="apps-grid">
+            <a href="./apps/angle-visualizer/index.html" class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">🎓</div>
+                    <div class="app-title">角度の学習</div>
+                    <div class="app-category">基礎</div>
+                </div>
+                <div class="app-body">
+                    <div class="app-description">
+                        点を動かしながら角度の概念を視覚的に理解できます。
+                        時計モードと数学モードの2つの視点から学べます。
+                    </div>
+                    <ul class="app-features">
+                        <li>👆 インタラクティブな学習</li>
+                        <li>⏰ 時計モード (0°=上)</li>
+                        <li>📐 数学モード (0°=右)</li>
+                        <li>📱 タッチ対応</li>
+                    </ul>
+                    <button class="app-link">アプリを開く →</button>
+                </div>
+            </a>
         </div>
 
-        <div class="canvas-wrapper">
-            <svg id="canvas" viewBox="0 0 400 400" width="400" height="400">
-                <!-- 目盛り用の線（30°ごと） -->
-                <g id="ticks" stroke="#ddd" stroke-width="1"></g>
-
-                <!-- 参考線（0°, 90°, 180°, 270°） -->
-                <g id="referenceLines">
-                    <line id="ref-line-1" x1="200" y1="200" x2="350" y2="200" stroke="#ffeb3b" stroke-width="2" stroke-dasharray="5,5" opacity="0.7"></line>
-                    <line id="ref-line-2" x1="200" y1="200" x2="200" y2="50" stroke="#ffeb3b" stroke-width="2" stroke-dasharray="5,5" opacity="0.7"></line>
-                    <line id="ref-line-3" x1="200" y1="200" x2="50" y2="200" stroke="#ffeb3b" stroke-width="2" stroke-dasharray="5,5" opacity="0.7"></line>
-                    <line id="ref-line-4" x1="200" y1="200" x2="200" y2="350" stroke="#ffeb3b" stroke-width="2" stroke-dasharray="5,5" opacity="0.7"></line>
-                </g>
-
-                <!-- 円 -->
-                <circle id="circle" cx="200" cy="200" r="120" fill="none" stroke="#333" stroke-width="3"></circle>
-
-                <!-- 半径線（点から中心へ） -->
-                <line id="radiusLine" x1="200" y1="200" x2="320" y2="200" stroke="#ff6b6b" stroke-width="2" opacity="0.8"></line>
-
-                <!-- 0度を示す線（各モードで異なる位置） -->
-                <line id="zeroLine" x1="200" y1="200" x2="200" y2="80" stroke="#666" stroke-width="3"></line>
-
-                <!-- アークを描画する場所 -->
-                <path id="arc" stroke="#ff6b6b" stroke-width="2" fill="none" opacity="0.6"></path>
-
-                <!-- 中心点 -->
-                <circle cx="200" cy="200" r="5" fill="#333"></circle>
-
-                <!-- ドラッグ可能な点 -->
-                <circle id="point" cx="320" cy="200" r="10" fill="#ff6b6b" stroke="white" stroke-width="2" cursor="grab"></circle>
-
-                <!-- 角度ラベル -->
-                <text id="angleLabel" x="250" y="220" font-size="16" font-weight="bold" fill="#ff6b6b"></text>
-            </svg>
+        <div class="info-section">
+            <h2>🚀 このプロジェクトについて</h2>
+            <p>
+                Math App は、子どもたちが算数をより楽しく・わかりやすく学べるように設計された学習アプリ集です。
+                各アプリは視覚的でインタラクティブな体験を提供し、抽象的な概念を具体的に理解させます。
+            </p>
         </div>
 
-        <div class="info">
-            <div class="angle-display" id="angleValue">0°</div>
-            <div class="angle-label">現在の角度</div>
-        </div>
-
-        <div class="instructions">
-            <strong>✋ 使い方：</strong><br>
-            赤い点をドラッグして円の周りを動かしてください。<br>
-            点の位置の角度が表示されます。<br>
-            <br>
-            <strong id="mode-info">📍 参考（時計モード）：</strong><br>
-            <span id="info-content">• 0° = 上（12時方向）<br>
-            • 黄色の点線 = 0°（上）と 90°（右）<br>
-            • 赤い直線 = 中心から点への半径<br>
-            • 赤い曲線 = 時計回りで0°からの角度</span>
-        </div>
+        <footer>
+            <p>© 2026 Math App - All rights reserved</p>
+        </footer>
     </div>
-
-    <script>
-        const svg = document.getElementById('canvas');
-        const point = document.getElementById('point');
-        const radiusLine = document.getElementById('radiusLine');
-        const arc = document.getElementById('arc');
-        const angleLabel = document.getElementById('angleLabel');
-        const angleValue = document.getElementById('angleValue');
-        const ticksGroup = document.getElementById('ticks');
-        const zeroLine = document.getElementById('zeroLine');
-        const modeBtns = {
-            clock: document.getElementById('mode-clock'),
-            math: document.getElementById('mode-math')
-        };
-
-        const centerX = 200;
-        const centerY = 200;
-        const radius = 120;
-
-        let isDragging = false;
-        let currentMode = 'clock'; // 'clock' または 'math'
-
-        // 参考線を更新
-        function updateReferenceLines() {
-            const refLine1 = document.getElementById('ref-line-1');
-            const refLine2 = document.getElementById('ref-line-2');
-            const refLine3 = document.getElementById('ref-line-3');
-            const refLine4 = document.getElementById('ref-line-4');
-
-            if (currentMode === 'clock') {
-                // 時計モード：0°=上、90°=右、180°=下、270°=左
-                refLine1.setAttribute('x1', '200');
-                refLine1.setAttribute('y1', '200');
-                refLine1.setAttribute('x2', '200');
-                refLine1.setAttribute('y2', '50');
-
-                refLine2.setAttribute('x1', '200');
-                refLine2.setAttribute('y1', '200');
-                refLine2.setAttribute('x2', '350');
-                refLine2.setAttribute('y2', '200');
-
-                refLine3.setAttribute('x1', '200');
-                refLine3.setAttribute('y1', '200');
-                refLine3.setAttribute('x2', '50');
-                refLine3.setAttribute('y2', '200');
-
-                refLine4.setAttribute('x1', '200');
-                refLine4.setAttribute('y1', '200');
-                refLine4.setAttribute('x2', '200');
-                refLine4.setAttribute('y2', '350');
-            } else {
-                // 数学モード：0°=右、90°=上、180°=左、270°=下
-                refLine1.setAttribute('x1', '200');
-                refLine1.setAttribute('y1', '200');
-                refLine1.setAttribute('x2', '350');
-                refLine1.setAttribute('y2', '200');
-
-                refLine2.setAttribute('x1', '200');
-                refLine2.setAttribute('y1', '200');
-                refLine2.setAttribute('x2', '200');
-                refLine2.setAttribute('y2', '50');
-
-                refLine3.setAttribute('x1', '200');
-                refLine3.setAttribute('y1', '200');
-                refLine3.setAttribute('x2', '50');
-                refLine3.setAttribute('y2', '200');
-
-                refLine4.setAttribute('x1', '200');
-                refLine4.setAttribute('y1', '200');
-                refLine4.setAttribute('x2', '200');
-                refLine4.setAttribute('y2', '350');
-            }
-        }
-
-        // 0度の線を更新
-        function updateZeroLine() {
-            if (currentMode === 'clock') {
-                // 時計モード：0°は上（12時方向）
-                zeroLine.setAttribute('x1', '200');
-                zeroLine.setAttribute('y1', '200');
-                zeroLine.setAttribute('x2', '200');
-                zeroLine.setAttribute('y2', '80');
-            } else {
-                // 数学モード：0°は右（3時方向）
-                zeroLine.setAttribute('x1', '200');
-                zeroLine.setAttribute('y1', '200');
-                zeroLine.setAttribute('x2', '320');
-                zeroLine.setAttribute('y2', '200');
-            }
-        }
-
-        // モード切り替えイベント
-        function getZeroPosition() {
-            if (currentMode === 'clock') {
-                return { x: centerX, y: centerY - radius };
-            }
-            return { x: centerX + radius, y: centerY };
-        }
-
-        modeBtns.clock.addEventListener('click', () => {
-            currentMode = 'clock';
-            modeBtns.clock.classList.add('active');
-            modeBtns.math.classList.remove('active');
-            document.getElementById('mode-info').textContent = '📍 参考（時計モード）：';
-            document.getElementById('info-content').innerHTML = '• 0° = 上（12時方向）<br>• 黄色の点線 = 0°（上）と 90°（右）<br>• 赤い直線 = 中心から点への半径<br>• 赤い曲線 = 時計回りで0°からの角度';
-            updateReferenceLines();
-            updateZeroLine();
-            ticksGroup.innerHTML = '';
-            drawTicks();
-            const { x, y } = getZeroPosition();
-            updatePoint(x, y);
-        });
-
-        modeBtns.math.addEventListener('click', () => {
-            currentMode = 'math';
-            modeBtns.math.classList.add('active');
-            modeBtns.clock.classList.remove('active');
-            document.getElementById('mode-info').textContent = '📍 参考（数学モード）：';
-            document.getElementById('info-content').innerHTML = '• 0° = 右（3時方向）<br>• 黄色の点線 = 0°（右）と 90°（上）<br>• 赤い直線 = 中心から点への半径<br>• 赤い曲線 = 反時計回りで0°からの角度';
-            updateReferenceLines();
-            updateZeroLine();
-            ticksGroup.innerHTML = '';
-            drawTicks();
-            const { x, y } = getZeroPosition();
-            updatePoint(x, y);
-        });
-
-        // 目盛りを描画
-        function drawTicks() {
-            for (let angle = 0; angle < 360; angle += 30) {
-                let rad;
-                
-                if (currentMode === 'clock') {
-                    // 時計モード：0°が上
-                    rad = (angle - 90) * Math.PI / 180;
-                } else {
-                    // 数学モード：0°が右、反時計回り（SVG Y軸が反転しているため負の角度）
-                    rad = -angle * Math.PI / 180;
-                }
-
-                const x1 = centerX + radius * Math.cos(rad);
-                const y1 = centerY + radius * Math.sin(rad);
-                const x2 = centerX + (radius + 10) * Math.cos(rad);
-                const y2 = centerY + (radius + 10) * Math.sin(rad);
-
-                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('x1', x1);
-                line.setAttribute('y1', y1);
-                line.setAttribute('x2', x2);
-                line.setAttribute('y2', y2);
-                line.setAttribute('stroke', '#999');
-                line.setAttribute('stroke-width', '2');
-                ticksGroup.appendChild(line);
-
-                // テキストラベル
-                if (angle % 90 === 0) {
-                    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                    const x3 = centerX + (radius + 25) * Math.cos(rad);
-                    const y3 = centerY + (radius + 25) * Math.sin(rad);
-                    text.setAttribute('x', x3);
-                    text.setAttribute('y', y3);
-                    text.setAttribute('text-anchor', 'middle');
-                    text.setAttribute('dy', '0.3em');
-                    text.setAttribute('font-size', '14');
-                    text.setAttribute('fill', '#999');
-                    text.setAttribute('font-weight', 'bold');
-                    text.textContent = angle + '°';
-                    ticksGroup.appendChild(text);
-                }
-            }
-        }
-
-        // 角度を計算
-        function calculateAngle(x, y) {
-            const dx = x - centerX;
-            const dy = y - centerY;
-            let angle;
-
-            if (currentMode === 'clock') {
-                // 時計モード：0°を上にするように調整
-                angle = Math.atan2(dy, dx) * 180 / Math.PI;
-                angle = angle + 90;
-            } else {
-                // 数学モード：SVG座標系のY軸が反転しているため、dyを反転させる
-                angle = Math.atan2(-dy, dx) * 180 / Math.PI;
-            }
-
-            if (angle < 0) angle += 360;
-            return Math.round(angle * 10) / 10; // 小数第1位まで
-        }
-
-        // 円弧を描画
-        function drawArc(angle) {
-            let rad1, rad2, sweepFlag;
-
-            if (currentMode === 'clock') {
-                // 時計モード：0°が上、時計回り
-                rad1 = -90 * Math.PI / 180;
-                rad2 = (angle - 90) * Math.PI / 180;
-                sweepFlag = 1; // 時計回り
-            } else {
-                // 数学モード：0°が右、反時計回り
-                // SVG座標系では、画面上で反時計回りに見えるには sweep flags=0 が必要
-                rad1 = 0;
-                rad2 = -angle * Math.PI / 180;
-                sweepFlag = 0; // SVG座標系での反時計回り = 画面上での反時計回り
-            }
-
-            const x1 = centerX + radius * Math.cos(rad1);
-            const y1 = centerY + radius * Math.sin(rad1);
-            const x2 = centerX + radius * Math.cos(rad2);
-            const y2 = centerY + radius * Math.sin(rad2);
-
-            const largeArc = angle > 180 ? 1 : 0;
-
-            const pathData = `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} ${sweepFlag} ${x2} ${y2}`;
-            arc.setAttribute('d', pathData);
-        }
-
-        // 点を更新
-        function updatePoint(x, y) {
-            // 円周上に制約
-            const dx = x - centerX;
-            const dy = y - centerY;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            const newX = centerX + (dx / dist) * radius;
-            const newY = centerY + (dy / dist) * radius;
-
-            point.setAttribute('cx', newX);
-            point.setAttribute('cy', newY);
-
-            const angle = calculateAngle(newX, newY);
-
-            // 半径線を更新
-            radiusLine.setAttribute('x2', newX);
-            radiusLine.setAttribute('y2', newY);
-
-            // アークを更新
-            drawArc(angle);
-
-            // 角度ラベルを更新（弧の中点に配置）
-            let labelRad;
-            if (currentMode === 'clock') {
-                labelRad = (angle / 2 - 90) * Math.PI / 180;
-            } else {
-                labelRad = (-angle / 2) * Math.PI / 180;
-            }
-            const labelX = centerX + 60 * Math.cos(labelRad);
-            const labelY = centerY + 60 * Math.sin(labelRad);
-            angleLabel.setAttribute('x', labelX);
-            angleLabel.setAttribute('y', labelY);
-            angleLabel.textContent = Math.round(angle) + '°';
-
-            // 数値表示を更新
-            angleValue.textContent = Math.round(angle) + '°';
-        }
-
-        // マウスイベント
-        point.addEventListener('mousedown', () => {
-            isDragging = true;
-            point.style.cursor = 'grabbing';
-        });
-
-        document.addEventListener('mousemove', (e) => {
-            if (isDragging) {
-                const rect = svg.getBoundingClientRect();
-                const x = (e.clientX - rect.left) * (400 / rect.width);
-                const y = (e.clientY - rect.top) * (400 / rect.height);
-                updatePoint(x, y);
-            }
-        });
-
-        document.addEventListener('mouseup', () => {
-            isDragging = false;
-            point.style.cursor = 'grab';
-        });
-
-        // タッチイベント
-        svg.addEventListener('touchstart', (e) => {
-            if (e.target === point) {
-                isDragging = true;
-            }
-        });
-
-        svg.addEventListener('touchmove', (e) => {
-            if (isDragging) {
-                e.preventDefault();
-                const rect = svg.getBoundingClientRect();
-                const touch = e.touches[0];
-                const x = (touch.clientX - rect.left) * (400 / rect.width);
-                const y = (touch.clientY - rect.top) * (400 / rect.height);
-                updatePoint(x, y);
-            }
-        });
-
-        svg.addEventListener('touchend', () => {
-            isDragging = false;
-        });
-
-        // 初期化
-        drawTicks();
-        updateReferenceLines();
-        updateZeroLine();
-        const { x, y } = getZeroPosition();
-        updatePoint(x, y);
-    </script>
 </body>
 </html>
