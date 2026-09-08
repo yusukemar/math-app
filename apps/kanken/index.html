@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漢検4級トレーニング</title>
+    <style>
+        :root { --ink: #263238; --muted: #607078; --paper: #fffdf8; --red: #d95550; --blue: #287b8f; --yellow: #f3c969; --green: #3d9567; }
+        * { box-sizing: border-box; }
+        body { margin: 0; color: var(--ink); background: #e8f0ed; font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif; }
+        button { font: inherit; cursor: pointer; }
+        .shell { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 24px 0 48px; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+        .brand { color: var(--ink); text-decoration: none; font-weight: 900; letter-spacing: .04em; }
+        .brand small { display: block; color: var(--red); font-size: 11px; letter-spacing: .12em; }
+        nav { display: flex; gap: 8px; }
+        nav button, .text-button { border: 0; background: transparent; color: var(--blue); padding: 8px; font-weight: 700; }
+        .view { display: none; animation: appear .3s ease both; }
+        .view.active { display: block; }
+        @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .hero { background: var(--paper); padding: clamp(28px, 6vw, 58px); border: 1px solid #d4dfda; box-shadow: 8px 8px 0 #b9d1c8; }
+        .eyebrow { color: var(--red); font-size: 13px; font-weight: 900; letter-spacing: .12em; }
+        h1 { margin: 8px 0 14px; font-size: clamp(30px, 6vw, 56px); line-height: 1.12; }
+        h2 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); }
+        p { line-height: 1.8; }
+        .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+        .mode-card { text-align: left; color: var(--ink); background: #f6d889; border: 0; border-bottom: 5px solid #c39b38; padding: 20px; min-height: 138px; }
+        .mode-card:last-child { background: #b9dfe0; border-bottom-color: #639da0; }
+        .mode-card strong { display: block; font-size: 21px; margin-bottom: 8px; }
+        .mode-card span { display: block; font-size: 14px; line-height: 1.6; }
+        .panel { background: var(--paper); border: 1px solid #d4dfda; padding: clamp(20px, 5vw, 38px); }
+        .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+        .progress { color: var(--muted); font-size: 14px; font-weight: 700; }
+        .problem-note { color: var(--red); font-weight: 900; font-size: 14px; }
+        .pair-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+        .pair-card { min-height: 100px; border: 2px solid #cbd8d3; background: white; color: var(--ink); font-size: clamp(22px, 5vw, 36px); font-weight: 900; transition: transform .15s, background .15s; }
+        .pair-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+        .pair-card.selected { background: #fff0b5; border-color: var(--yellow); }
+        .pair-card.matched { visibility: hidden; pointer-events: none; }
+        .pair-card.wrong { animation: shake .3s ease; background: #ffd8d5; border-color: var(--red); }
+        @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .feedback { min-height: 54px; margin: 16px 0; padding: 14px 16px; background: #eef5f1; border-left: 5px solid var(--green); line-height: 1.6; }
+        .feedback.error { background: #fff0ed; border-color: var(--red); }
+        .primary { display: inline-block; border: 0; background: var(--red); color: white; padding: 13px 22px; font-weight: 900; border-bottom: 4px solid #a9403d; }
+        .primary:disabled { opacity: .4; cursor: not-allowed; }
+        .quiz-word { display: flex; justify-content: center; gap: 8px; margin: 30px 0; }
+        .slot { width: clamp(56px, 15vw, 96px); aspect-ratio: 1; display: grid; place-items: center; background: white; border: 3px solid #b8c9c2; font-size: clamp(28px, 7vw, 48px); font-weight: 900; }
+        .slot.empty { color: var(--red); border-color: var(--red); background: #fff4e9; }
+        .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0; }
+        .choice { width: 64px; height: 64px; border: 2px solid #b8c9c2; background: white; font-size: 28px; font-weight: 900; }
+        .choice:hover { border-color: var(--blue); background: #eef8f7; }
+        .choice:disabled { cursor: default; opacity: 1; }
+        .choice.correct { color: #176b43; background: #d9f1e2; border-color: var(--green); }
+        .choice.incorrect { color: #a33a37; background: #ffd8d5; border-color: var(--red); }
+        .meaning { color: var(--muted); margin: 4px 0 20px; }
+        .record-list { display: grid; gap: 12px; margin-top: 22px; }
+        .record { padding: 16px; background: white; border-left: 5px solid var(--blue); }
+        .record strong { display: block; margin-bottom: 5px; }
+        .empty { color: var(--muted); }
+        @media (max-width: 760px) { .mode-grid { grid-template-columns: 1fr; } .pair-board { grid-template-columns: repeat(2, 1fr); } header { align-items: flex-start; } nav { flex-direction: column; gap: 0; } }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header>
+            <a class="brand" href="../../index.html"><small>STUDY APPS</small>漢検トレーニング</a>
+            <nav aria-label="ページ移動"><button type="button" data-view="home">ホーム</button><button type="button" data-view="records">きろく</button></nav>
+        </header>
+
+        <section id="home" class="view active">
+            <div class="hero">
+                <div class="eyebrow">KANJI KENTEI GRADE 4</div>
+                <h1>熟語を、遊びながら身につけよう。</h1>
+                <p>対義語・類義語・四字熟語を、それぞれの形式で練習できます。</p>
+                <div class="mode-grid">
+                    <button class="mode-card" type="button" data-start="pair" data-type="対義語" data-level="4級・5級">
+                        <strong>↔️ 対義語</strong><span>反対の意味になる熟語のペアを見つける（20問）</span>
+                    </button>
+                    <button class="mode-card" type="button" data-start="pair" data-type="類義語" data-level="4級・5級">
+                        <strong>≈ 類義語</strong><span>似た意味になる熟語のペアを見つける（20問）</span>
+                    </button>
+                    <button class="mode-card" type="button" data-start="idiom" data-level="4級・5級">
+                        <strong>🎰 四字熟語</strong><span>空欄に入る漢字を選ぶ（全63問）</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="game" class="view"><div class="panel">
+            <div class="toolbar"><button class="text-button" type="button" data-view="home">← メニュー</button><span class="progress" id="progress"></span></div>
+            <div class="problem-note" id="problem-note"></div>
+            <div id="pair-game">
+                <h2 id="pair-title">ペアになるカードを選ぼう</h2><p id="pair-instruction"></p>
+                <div class="pair-board" id="pair-board"></div><div class="feedback" id="pair-feedback">カードを2枚選んでね。</div>
+                <button class="primary" id="pair-next" type="button" hidden>つぎの問題</button>
+                <button class="text-button" id="pair-stop" type="button">中断して保存</button>
+            </div>
+            <div id="idiom-game" hidden>
+                <h2>四字熟語を完成させよう</h2><p id="idiom-clue"></p><div class="quiz-word" id="quiz-word"></div><div class="choices" id="choices"></div>
+                <div class="feedback" id="idiom-feedback" hidden></div><button class="primary" id="idiom-next" type="button" hidden>つぎの問題</button>
+                <button class="text-button" id="idiom-stop" type="button">中断して保存</button>
+            </div>
+        </div></section>
+
+        <section id="records" class="view"><div class="panel"><div class="toolbar"><div><div class="eyebrow">YOUR PROGRESS</div><h2>きろく</h2></div><button class="text-button" type="button" data-view="home">← ホーム</button></div><p>これまでの学習結果です。まちがえた問題をもう一度確認してみましょう。</p><div class="record-list" id="record-list"></div></div></section>
+    </main>
+    <script src="./data.js"></script>
+    <script src="./pairs.js"></script>
+    <script src="./kanji.js"></script>
+    <script>
+        const pairQuestions = window.kankenPairData;
+        const idiomQuestions = window.kankenData.idioms.filter((question) => question.featured && question.choicesByPosition.length === 4);
+        const state = { mode: '', level: '', pairType: '', category: '', questions: [], question: 0, total: 0, score: 0, missed: [], selected: [], pair: null, idiom: null, answered: false, attemptId: '' };
+        const $ = (selector) => document.querySelector(selector);
+        const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
+        const showView = (id) => document.querySelectorAll('.view').forEach((view) => view.classList.toggle('active', view.id === id));
+        const updateProgress = () => { $('#progress').textContent = `${state.question + 1} / ${state.total}問`; $('#problem-note').textContent = `${state.level} ・ ${state.category}`; };
+
+        function startGame(mode, level, pairType = '') {
+            if (mode === 'idiom' && idiomQuestions.length === 0) {
+                window.alert('四字熟語の選択肢を準備中です。問題データを追加してから挑戦してください。');
+                return;
+            }
+            state.mode = mode; state.level = level; state.pairType = pairType; state.category = mode === 'idiom' ? '四字熟語' : pairType; state.questions = mode === 'idiom' ? shuffle(idiomQuestions) : shuffle(pairQuestions.filter((pair) => pair.type === pairType)).slice(0, 20); state.question = 0; state.total = state.questions.length; state.score = 0; state.missed = []; state.attemptId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            $('#pair-game').hidden = mode !== 'pair'; $('#idiom-game').hidden = mode !== 'idiom'; showView('game');
+            mode === 'pair' ? renderPair() : renderIdiom();
+        }
+        function getDistractorCards(currentPair) {
+            const sourcePairs = pairQuestions.filter((pair) => pair.type === currentPair.type && pair.id !== currentPair.id);
+            return shuffle(sourcePairs).slice(0, 2).map((pair, index) => ({
+                text: Math.random() < 0.5 ? pair.a : pair.b,
+                id: `distractor-${index}`
+            }));
+        }
+        function renderPair() {
+            state.pair = state.questions[state.question]; state.selected = []; state.answered = false; updateProgress(); $('#pair-title').textContent = `${state.pairType}になるカードを選ぼう`; $('#pair-instruction').textContent = `${state.pairType}になる2つの熟語を順番にタップしてください。`;
+            const cards = shuffle([{ text: state.pair.a, id: 'a' }, { text: state.pair.b, id: 'b' }, ...getDistractorCards(state.pair)]);
+            const board = $('#pair-board'); board.innerHTML = '';
+            cards.forEach((card) => { const button = document.createElement('button'); button.className = 'pair-card'; button.type = 'button'; button.textContent = card.text; button.dataset.id = card.id; button.addEventListener('click', () => selectPair(button)); board.appendChild(button); });
+            $('#pair-feedback').className = 'feedback'; $('#pair-feedback').textContent = 'カードを2枚選んでね。'; $('#pair-next').hidden = true;
+        }
+        function selectPair(button) {
+            if (state.answered || state.selected.length >= 2 || button.classList.contains('selected')) return;
+            button.classList.add('selected'); state.selected.push(button);
+            if (state.selected.length < 2) return;
+            const correct = state.selected.every((card) => ['a', 'b'].includes(card.dataset.id));
+            if (correct) { state.score++; state.answered = true; state.selected.forEach((card) => card.classList.add('matched')); $('#pair-feedback').textContent = `正解！「${state.pair.a}」と「${state.pair.b}」は${state.pair.type}です。`; }
+            else { state.missed.push(`${state.pair.a}・${state.pair.b}`); state.selected.forEach((card) => card.classList.add('wrong')); $('#pair-feedback').className = 'feedback error'; $('#pair-feedback').textContent = `正解は「${state.pair.a}」と「${state.pair.b}」です。`; state.answered = true; }
+            saveAttempt('進行中');
+            $('#pair-next').hidden = false;
+        }
+        function renderIdiom() {
+            const question = state.questions[state.question]; const characters = Array.from(question.idiom); const blankIndex = Math.floor(Math.random() * characters.length);
+            state.idiom = { question, answer: characters[blankIndex], blankIndex }; state.answered = false; updateProgress(); $('#idiom-clue').textContent = '意味のヒント：' + question.meaning;
+            $('#quiz-word').innerHTML = characters.map((character, index) => `<span class="slot ${index === blankIndex ? 'empty' : ''}">${index === blankIndex ? '?' : character}</span>`).join('');
+            $('#choices').innerHTML = ''; shuffle(question.choicesByPosition[blankIndex]).forEach((choice) => { const button = document.createElement('button'); button.className = 'choice'; button.type = 'button'; button.textContent = choice; button.addEventListener('click', () => answerIdiom(choice)); $('#choices').appendChild(button); });
+            $('#idiom-feedback').hidden = true; $('#idiom-next').hidden = true;
+        }
+        function answerIdiom(choice) {
+            if (state.answered) return; state.answered = true; const { question, answer } = state.idiom; const correct = choice === answer;
+            if (correct) state.score++; else state.missed.push(question.idiom);
+            document.querySelectorAll('#choices .choice').forEach((button) => { button.disabled = true; if (button.textContent === answer) button.classList.add('correct'); if (button.textContent === choice && !correct) button.classList.add('incorrect'); });
+            $('#idiom-feedback').hidden = false; $('#idiom-feedback').className = correct ? 'feedback' : 'feedback error'; $('#idiom-feedback').innerHTML = `${correct ? '正解！' : 'おしい！'} あなたの選択「<strong>${choice}</strong>」。正しい四字熟語は <strong>${question.idiom}</strong>。読みは <strong>${question.reading}</strong>。${question.meaning}`; $('#idiom-next').hidden = false;
+            saveAttempt('進行中');
+        }
+        function saveAttempt(status) {
+            const records = JSON.parse(localStorage.getItem('kankenRecords') || '[]');
+            const record = { id: state.attemptId, date: new Date().toLocaleString('ja-JP'), mode: state.category, level: state.level, score: state.score, total: state.total, answered: state.answered ? state.question + 1 : state.question, missed: [...state.missed], status };
+            const index = records.findIndex((item) => item.id === state.attemptId);
+            if (index >= 0) records[index] = record; else records.unshift(record);
+            localStorage.setItem('kankenRecords', JSON.stringify(records.slice(0, 20)));
+        }
+        function nextQuestion() { if (state.question >= state.total - 1) { saveAttempt('完了'); showRecords(); } else { state.question++; state.mode === 'pair' ? renderPair() : renderIdiom(); } }
+        function stopGame() {
+            saveAttempt('中断'); state.mode = ''; showView('home');
+        }
+        function showRecords() {
+            const list = $('#record-list'); const records = JSON.parse(localStorage.getItem('kankenRecords') || '[]');
+            list.innerHTML = records.length ? records.map((record) => `<article class="record"><strong>${record.date}　${record.level}・${record.mode}</strong><span>${record.score} / ${record.total || 5}問正解　${record.answered || record.total || 5}問回答　${record.status || '完了'}${record.missed.length ? `　まちがい：${record.missed.join('、')}` : '　まちがいなし'}</span></article>`).join('') : '<p class="empty">まだ記録がありません。問題に挑戦してみましょう。</p>';
+            showView('records');
+        }
+        document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => { if (button.dataset.view === 'home' && state.mode) stopGame(); else if (button.dataset.view === 'records') showRecords(); else showView(button.dataset.view); }));
+        document.querySelectorAll('[data-start]').forEach((button) => button.addEventListener('click', () => startGame(button.dataset.start, button.dataset.level, button.dataset.type)));
+        $('#pair-next').addEventListener('click', nextQuestion); $('#idiom-next').addEventListener('click', nextQuestion); $('#pair-stop').addEventListener('click', stopGame); $('#idiom-stop').addEventListener('click', stopGame);
+    </script>
+</body>
+</html>
